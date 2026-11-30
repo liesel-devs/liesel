@@ -69,7 +69,7 @@ class OptimizerLike(Protocol):
 
 
 @dataclass
-class Optimizer:
+class Optimizer[T: optax.GradientTransformation = optax.GradientTransformation]:
     """
     Wraps an Optax gradient transformation for selected position entries.
 
@@ -120,7 +120,7 @@ class Optimizer:
 
     position_keys: Sequence[str]
     """Names of the parameter entries owned by this optimizer."""
-    optimizer: optax.GradientTransformation
+    optimizer: T
     """
     Optax gradient transformation, for example ``optax.adam(...)`` or
     ``optax.sgd(...)``.
@@ -314,7 +314,7 @@ jax.tree_util.register_pytree_node(
 
 
 @dataclass(repr=False)
-class LBFGS(Optimizer):
+class LBFGS(Optimizer[optax.GradientTransformationExtraArgs]):
     """
     Optimizer wrapper using Optax L-BFGS.
 
@@ -359,7 +359,7 @@ class LBFGS(Optimizer):
 
     position_keys: Sequence[str]
     """Names of the parameter entries owned by this optimizer."""
-    optimizer: optax.GradientTransformationExtraArgs = optax.lbfgs()  # noqa: RUF009  # ty: ignore[invalid-mutable-override]
+    optimizer: optax.GradientTransformationExtraArgs = optax.lbfgs()  # noqa: RUF009
     """Optax L-BFGS transformation."""
     identifier: str = ""
     """
