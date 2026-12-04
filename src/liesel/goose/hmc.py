@@ -102,7 +102,9 @@ class HMCKernel(
         Value at which to start step size tuning.
     initial_inverse_mass_matrix
         Starting value for the inverse mass matrix (the precision matrix of the
-        momentum). If ``None``, an identity matrix will be used here.
+        momentum). If ``None``, an identity matrix will be used here. Its entries
+        follow the flattened position, with the keys in sorted order, as in
+        :func:`jax.flatten_util.ravel_pytree`, not the order of ``position_keys``.
     num_integration_steps
         Number of integration steps used in the leapfrog algorithm. Corresponds to
         ``L`` in the Stan reference manual [#stan]_.

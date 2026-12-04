@@ -120,7 +120,9 @@ class NUTSKernel(
         Value at which to start step size tuning.
     initial_inverse_mass_matrix
         Starting value for the inverse mass matrix (the precision matrix of the
-        momentum). If ``None``, an identity matrix will be used here.
+        momentum). If ``None``, an identity matrix will be used here. Its entries
+        follow the flattened position, with the keys in sorted order, as in
+        :func:`jax.flatten_util.ravel_pytree`, not the order of ``position_keys``.
     max_treedepth
         The maximum number of times that the length of the trajectory is doubled before
         returning if no U-turn has been obserbed or no divergence has occured.

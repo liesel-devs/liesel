@@ -8,18 +8,22 @@ from collections.abc import Mapping
 
 import jax
 import jax.numpy as jnp
+from jax.flatten_util import ravel_pytree
 from jax.typing import ArrayLike
-
-_vravel = jax.vmap(jnp.ravel, in_axes=0, out_axes=0)
 
 
 def _history_to_matrix(history: Mapping[str, ArrayLike]) -> jax.Array:
-    return jnp.column_stack([_vravel(x) for x in history.values()])
+    # Flatten each draw the way the HMC and NUTS kernels flatten the position,
+    # so that the columns are in the same (sorted-key) order.
+    return jax.vmap(lambda draw: ravel_pytree(draw)[0])(dict(history))
 
 
 def tune_inv_mm_diag(history: Mapping[str, ArrayLike]) -> jax.Array:
     """
     Tunes an inverse mass vector with the sample variances of the history.
+
+    The entries follow the flattened position, with the keys in sorted order, as
+    in :func:`jax.flatten_util.ravel_pytree`.
 
     Parameters
     ----------
@@ -41,6 +45,9 @@ def tune_inv_mm_full(history: Mapping[str, ArrayLike]) -> jax.Array:
     """
     Tunes an inverse mass matrix with the sample variance-covariance matrix of
     the history.
+
+    The rows and columns follow the flattened position, with the keys in sorted
+    order, as in :func:`jax.flatten_util.ravel_pytree`.
 
     Parameters
     ----------
