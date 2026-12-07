@@ -122,6 +122,7 @@ class NUTSKernel(
     initial_inverse_mass_matrix
         Starting value for the inverse mass matrix (the precision matrix of the
         momentum). If ``None``, an identity matrix will be used here.
+        Entries follow the order of position_keys.
     max_treedepth
         The maximum number of times that the length of the trajectory is doubled before
         returning if no U-turn has been obserbed or no divergence has occured.
