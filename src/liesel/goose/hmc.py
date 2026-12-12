@@ -2,6 +2,7 @@
 Hamiltonian/Hybrid Monte Carlo (HMC).
 """
 
+from collections import OrderedDict
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, ClassVar
@@ -103,6 +104,7 @@ class HMCKernel(
     initial_inverse_mass_matrix
         Starting value for the inverse mass matrix (the precision matrix of the
         momentum). If ``None``, an identity matrix will be used here.
+        Entries follow the order of position_keys.
     num_integration_steps
         Number of integration steps used in the leapfrog algorithm. Corresponds to
         ``L`` in the Stan reference manual [#stan]_.
@@ -196,7 +198,12 @@ class HMCKernel(
         self.target = target
 
     def _blackjax_state(self, model_state: ModelState) -> hmc.HMCState:
-        return hmc.init(self.position(model_state), self.log_prob_fn(model_state))
+        # blackjax flattens the position with ravel_pytree, which sorts the keys of a
+        # plain dict. an ordered dict keeps the order of the position keys, so the flat
+        # position matches the inverse mass matrix from mm.py
+        position = self.position(model_state)
+        position = OrderedDict((key, position[key]) for key in self.position_keys)
+        return hmc.init(position, self.log_prob_fn(model_state))
 
     @property
     def _blackjax_kernel(self) -> Callable:
