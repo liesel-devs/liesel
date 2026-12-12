@@ -1,2 +1,2 @@
-__version_info__ = (0, 6, 0, "dev")
-__version__ = "0.6.0.dev0+optim.1"
+__version_info__ = (0, 7, 0, "dev1")
+__version__ = "0.7.0-dev1"
