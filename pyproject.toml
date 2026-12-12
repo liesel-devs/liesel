@@ -65,7 +65,7 @@ dev = [
     "pytest-xdist>=3.8.0",
 ]
 
-pymc = ["pymc>=6.0"]
+pymc = ["pymc>=6.5"]
 
 
 [build-system]
