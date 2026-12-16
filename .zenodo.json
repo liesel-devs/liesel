@@ -1,0 +1,33 @@
+{
+  "title": "Liesel",
+  "upload_type": "software",
+  "description": "<p>Liesel is a Python framework for building Bayesian models as graphs and combining MCMC kernels for posterior inference.</p><p>Funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) – Project number 443179956.</p>",
+  "creators": [
+    {
+      "name": "Wiemann, Paul"
+    },
+    {
+      "name": "Riebl, Hannes"
+    },
+    {
+      "name": "Brachem, Johannes"
+    },
+    {
+      "name": "Callegher, Gianmarco"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "Bayesian inference",
+    "probabilistic programming",
+    "Markov chain Monte Carlo"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2209.10975",
+      "scheme": "doi",
+      "relation": "isDescribedBy",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
