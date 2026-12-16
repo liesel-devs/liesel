@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use Liesel in your research, please cite the Liesel paper."
+type: software
+title: Liesel
+authors:
+  - family-names: Wiemann
+    given-names: Paul
+  - family-names: Riebl
+    given-names: Hannes
+  - family-names: Brachem
+    given-names: Johannes
+  - family-names: Callegher
+    given-names: Gianmarco
+repository-code: https://github.com/liesel-devs/liesel
+license: MIT
+preferred-citation:
+  type: article
+  title: >-
+    Liesel: A Python Framework for Graph-Based Bayesian Modeling and
+    Customizable MCMC with Support for Generalized Additive Models
+  authors:
+    - family-names: Riebl
+      given-names: Hannes
+    - family-names: Brachem
+      given-names: Johannes
+    - family-names: Kneib
+      given-names: Thomas
+    - family-names: Callegher
+      given-names: Gianmarco
+    - family-names: Wiemann
+      given-names: Paul F. V.
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2209.10975
+  url: https://arxiv.org/abs/2209.10975v3
